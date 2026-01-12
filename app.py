@@ -1,5 +1,8 @@
 from enum import Enum
 import json
+from pathlib import Path
+
+file_path = Path("contacts.json")
 
 contacts=[{"user_name":"waga","email":"wa@ga.com"},{"user_name":"baga","email":"ba@ga.com"}]
 
@@ -20,6 +23,12 @@ def print_contacts(contacts):
         print(f"user_name: {contact["user_name"]}, Email:{contact["email"]}")
 
 if __name__ == "__main__":
+    if file_path.exists() and file_path.is_file():
+        with open("contacts.json", "r", encoding="utf-8") as f:
+            contacts = json.load(f)
+    else:
+        print("not exist")
+
     while True:
         user_selection = menu()
         if user_selection == Actions.EXIT : 
@@ -29,4 +38,6 @@ if __name__ == "__main__":
             exit()
         if user_selection == Actions.DISPALY : 
             print_contacts(contacts)
+        if user_selection == Actions.ADD : 
+            contacts.append({"user_name":input("user_name?"),"email":input("email?")})
     
